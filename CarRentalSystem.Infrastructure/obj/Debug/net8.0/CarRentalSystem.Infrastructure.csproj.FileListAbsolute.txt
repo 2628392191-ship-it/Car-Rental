@@ -1,0 +1,16 @@
+C:\Users\刘家瑞\Desktop\计科学习\car-rental-system\CarRentalSystem-CSharp\CarRentalSystem.Infrastructure\bin\Debug\net8.0\CarRentalSystem.Infrastructure.deps.json
+C:\Users\刘家瑞\Desktop\计科学习\car-rental-system\CarRentalSystem-CSharp\CarRentalSystem.Infrastructure\bin\Debug\net8.0\CarRentalSystem.Infrastructure.dll
+C:\Users\刘家瑞\Desktop\计科学习\car-rental-system\CarRentalSystem-CSharp\CarRentalSystem.Infrastructure\bin\Debug\net8.0\CarRentalSystem.Infrastructure.pdb
+C:\Users\刘家瑞\Desktop\计科学习\car-rental-system\CarRentalSystem-CSharp\CarRentalSystem.Infrastructure\bin\Debug\net8.0\CarRentalSystem.Core.dll
+C:\Users\刘家瑞\Desktop\计科学习\car-rental-system\CarRentalSystem-CSharp\CarRentalSystem.Infrastructure\bin\Debug\net8.0\CarRentalSystem.Core.pdb
+C:\Users\刘家瑞\Desktop\计科学习\car-rental-system\CarRentalSystem-CSharp\CarRentalSystem.Infrastructure\obj\Debug\net8.0\CarRentalSystem.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\刘家瑞\Desktop\计科学习\car-rental-system\CarRentalSystem-CSharp\CarRentalSystem.Infrastructure\obj\Debug\net8.0\CarRentalSystem.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\刘家瑞\Desktop\计科学习\car-rental-system\CarRentalSystem-CSharp\CarRentalSystem.Infrastructure\obj\Debug\net8.0\CarRentalSystem.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\刘家瑞\Desktop\计科学习\car-rental-system\CarRentalSystem-CSharp\CarRentalSystem.Infrastructure\obj\Debug\net8.0\CarRentalSystem.Infrastructure.AssemblyInfo.cs
+C:\Users\刘家瑞\Desktop\计科学习\car-rental-system\CarRentalSystem-CSharp\CarRentalSystem.Infrastructure\obj\Debug\net8.0\CarRentalSystem.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\刘家瑞\Desktop\计科学习\car-rental-system\CarRentalSystem-CSharp\CarRentalSystem.Infrastructure\obj\Debug\net8.0\CarRentalSystem.Infrastructure.sourcelink.json
+C:\Users\刘家瑞\Desktop\计科学习\car-rental-system\CarRentalSystem-CSharp\CarRentalSystem.Infrastructure\obj\Debug\net8.0\CarRenta.8B7D0FB4.Up2Date
+C:\Users\刘家瑞\Desktop\计科学习\car-rental-system\CarRentalSystem-CSharp\CarRentalSystem.Infrastructure\obj\Debug\net8.0\CarRentalSystem.Infrastructure.dll
+C:\Users\刘家瑞\Desktop\计科学习\car-rental-system\CarRentalSystem-CSharp\CarRentalSystem.Infrastructure\obj\Debug\net8.0\refint\CarRentalSystem.Infrastructure.dll
+C:\Users\刘家瑞\Desktop\计科学习\car-rental-system\CarRentalSystem-CSharp\CarRentalSystem.Infrastructure\obj\Debug\net8.0\CarRentalSystem.Infrastructure.pdb
+C:\Users\刘家瑞\Desktop\计科学习\car-rental-system\CarRentalSystem-CSharp\CarRentalSystem.Infrastructure\obj\Debug\net8.0\ref\CarRentalSystem.Infrastructure.dll

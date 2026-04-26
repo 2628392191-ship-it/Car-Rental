@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>租车出行</title>
+  <link rel="stylesheet" href="./c-user.css" />
+</head>
+<body>
+
+<!-- ===== 登录页 ===== -->
+<div id="page-login" class="fullpage active">
+  <div class="login-hero">
+    <div class="login-logo">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/>
+        <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+      </svg>
+    </div>
+    <h1>租车出行</h1>
+    <p>安全 · 便捷 · 实惠</p>
+  </div>
+  <div class="login-card">
+    <div class="tab-switch">
+      <button class="tab-btn active" id="tab-login-btn" onclick="switchAuthTab('login')">登录</button>
+      <button class="tab-btn" id="tab-reg-btn" onclick="switchAuthTab('register')">注册</button>
+    </div>
+    <!-- 登录表单 -->
+    <div id="form-login">
+      <div class="field"><label>手机号</label><input id="login-phone" type="tel" placeholder="请输入手机号" maxlength="11"></div>
+      <div class="field"><label>密码</label><input id="login-pwd" type="password" placeholder="请输入密码"></div>
+      <button class="btn-main" id="btn-login" onclick="doLogin()">登 录</button>
+    </div>
+    <!-- 注册表单 -->
+    <div id="form-register" style="display:none">
+      <div class="field"><label>手机号</label><input id="reg-phone" type="tel" placeholder="请输入手机号" maxlength="11"></div>
+      <div class="field"><label>昵称</label><input id="reg-nickname" placeholder="请输入昵称（可选）"></div>
+      <div class="field"><label>密码</label><input id="reg-pwd" type="password" placeholder="请设置密码（6位以上）"></div>
+      <div class="field"><label>确认密码</label><input id="reg-pwd2" type="password" placeholder="请再次输入密码"></div>
+      <button class="btn-main" id="btn-register" onclick="doRegister()">注 册</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 主应用（登录后） ===== -->
+<div id="app" style="display:none">
+
+  <!-- 顶部栏 -->
+  <header class="app-header" id="app-header">
+    <div class="header-left">
+      <button class="icon-btn" id="back-btn" onclick="goBack()" style="display:none">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <span id="header-title">首页</span>
+    </div>
+    <div class="header-right" id="header-right">
+      <button class="icon-btn" onclick="showPage('mine')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 页面内容区 -->
+  <main class="app-main" id="app-main">
+
+    <!-- ===== 首页 ===== -->
+    <div id="pg-home" class="pg active">
+      <!-- 门店选择 -->
+      <div class="home-banner">
+        <div class="banner-title">选择取车门店</div>
+        <select id="home-store-select" class="store-select" onchange="onStoreChange()">
+          <option value="">-- 请选择门店 --</option>
+        </select>
+      </div>
+
+      <!-- 未认证提示 -->
+      <div id="verify-tip" class="notice-bar" style="display:none" onclick="showPage('verification')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        您尚未完成实名认证，点击前往认证 →
+      </div>
+
+      <!-- 车辆列表 -->
+      <div class="section-title" id="vehicle-section-title" style="display:none">
+        可用车辆
+      </div>
+      <div id="vehicle-list" class="vehicle-list"></div>
+    </div>
+
+    <!-- ===== 车辆详情 ===== -->
+    <div id="pg-vehicle-detail" class="pg">
+      <div class="vehicle-detail-banner">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+          <rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/>
+          <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+        </svg>
+      </div>
+      <div class="detail-body">
+        <div class="detail-name" id="detail-name"></div>
+        <div class="detail-plate" id="detail-plate"></div>
+        <div class="detail-price-row">
+          <span class="big-price" id="detail-price"></span>
+          <span class="price-unit">/天</span>
+          <span class="fav-btn" id="fav-btn" onclick="toggleFavorite()">
+            <svg id="fav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </span>
+        </div>
+        <div class="info-grid">
+          <div class="info-item"><div class="info-label">车架号</div><div class="info-val" id="detail-vin"></div></div>
+          <div class="info-item"><div class="info-label">当前里程</div><div class="info-val" id="detail-mileage"></div></div>
+        </div>
+        <!-- 评价 -->
+        <div class="section-title" style="margin:16px 0 10px">用户评价
+          <span id="detail-rating" style="color:#f59e0b;font-size:14px;margin-left:8px"></span>
+        </div>
+        <div id="detail-reviews"></div>
+      </div>
+      <div class="bottom-bar">
+        <div>
+          <div style="font-size:12px;color:#8c8c8c">日租金</div>
+          <div><span class="big-price" id="detail-price2"></span><span class="price-unit">/天</span></div>
+        </div>
+        <button class="btn-main" style="width:140px" onclick="showBookPage()">立即预订</button>
+      </div>
+    </div>
+
+    <!-- ===== 下单页 ===== -->
+    <div id="pg-book" class="pg">
+      <div class="book-vehicle-card" id="book-vehicle-card"></div>
+      <div class="card">
+        <div class="card-title">租期设置</div>
+        <div class="field"><label>取车时间 *</label><input id="book-start" type="datetime-local"></div>
+        <div class="field"><label>还车时间 *</label><input id="book-end" type="datetime-local"></div>
+        <div class="field"><label>取车门店 *</label>
+          <select id="book-pickup-store"><option value="">请选择</option></select>
+        </div>
+        <div class="field"><label>还车门店 *</label>
+          <select id="book-return-store"><option value="">请选择</option></select>
+        </div>
+      </div>
+      <div class="card coupon-row" onclick="showPage('coupons')">
+        <span>优惠券</span>
+        <span id="coupon-hint" style="color:#8c8c8c;font-size:13px">点击选择 ›</span>
+      </div>
+      <div class="card" id="fee-detail" style="display:none">
+        <div class="card-title">费用明细</div>
+        <div class="fee-row"><span id="fee-days-label">租金</span><span id="fee-base"></span></div>
+        <div class="fee-row" id="fee-coupon-row" style="display:none"><span style="color:#ef4444">优惠券</span><span id="fee-coupon" style="color:#ef4444"></span></div>
+        <div class="fee-row"><span>押金（30%）</span><span id="fee-deposit"></span></div>
+        <div class="fee-divider"></div>
+        <div class="fee-row" style="font-weight:700"><span>合计</span><span id="fee-total" style="color:#ef4444"></span></div>
+      </div>
+      <div class="bottom-bar">
+        <div id="book-total-area">
+          <div style="font-size:12px;color:#8c8c8c">应付</div>
+          <div><span class="big-price" id="book-total-price">—</span></div>
+        </div>
+        <button class="btn-main" style="width:140px" onclick="submitOrder()">提交订单</button>
+      </div>
+    </div>
+
+    <!-- ===== 支付页 ===== -->
+    <div id="pg-pay" class="pg">
+      <div class="pay-amount-card">
+        <div style="font-size:14px;opacity:.8;margin-bottom:8px">待支付金额</div>
+        <div style="font-size:44px;font-weight:700">¥<span id="pay-amount"></span></div>
+        <div style="font-size:13px;opacity:.7;margin-top:6px">含押金 ¥<span id="pay-deposit"></span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">订单信息</div>
+        <div class="info-row"><span>订单编号</span><span id="pay-sn" style="font-size:12px;color:#8c8c8c"></span></div>
+        <div class="info-row"><span>租赁天数</span><span id="pay-days"></span></div>
+        <div class="info-row"><span>取车时间</span><span id="pay-start"></span></div>
+        <div class="info-row"><span>还车时间</span><span id="pay-end"></span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">支付方式</div>
+        <div class="pay-method active" data-method="ALIPAY" onclick="selectPayMethod(this)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1677ff" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span>支付宝</span>
+          <span class="pay-check" id="check-ALIPAY">✓</span>
+        </div>
+        <div class="pay-method" data-method="WECHAT" onclick="selectPayMethod(this)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#07c160" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          <span>微信支付</span>
+          <span class="pay-check" id="check-WECHAT"></span>
+        </div>
+        <div class="pay-method" data-method="CARD" onclick="selectPayMethod(this)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>
+          <span>银行卡</span>
+          <span class="pay-check" id="check-CARD"></span>
+        </div>
+      </div>
+      <div style="padding:0 16px 100px">
+        <button class="btn-main" onclick="doPay()">确认支付 ¥<span id="pay-btn-amount"></span></button>
+      </div>
+    </div>
+
+    <!-- ===== 订单列表 ===== -->
+    <div id="pg-orders" class="pg">
+      <div class="order-tabs" id="order-tabs">
+        <span class="order-tab active" data-status="" onclick="switchOrderTab(this)">全部</span>
+        <span class="order-tab" data-status="0" onclick="switchOrderTab(this)">待支付</span>
+        <span class="order-tab" data-status="1" onclick="switchOrderTab(this)">待取车</span>
+        <span class="order-tab" data-status="2" onclick="switchOrderTab(this)">租赁中</span>
+        <span class="order-tab" data-status="3" onclick="switchOrderTab(this)">待评价</span>
+        <span class="order-tab" data-status="4" onclick="switchOrderTab(this)">已完成</span>
+      </div>
+      <div id="order-list"></div>
+    </div>
+
+    <!-- ===== 订单详情 ===== -->
+    <div id="pg-order-detail" class="pg">
+      <div id="order-status-banner" class="order-status-banner"></div>
+      <div class="card">
+        <div class="card-title">订单信息</div>
+        <div id="order-detail-info"></div>
+      </div>
+      <div id="order-detail-actions" style="padding:0 16px 100px"></div>
+    </div>
+
+    <!-- ===== 写评价 ===== -->
+    <div id="pg-review" class="pg">
+      <div class="card" style="margin-top:16px">
+        <div class="card-title">本次租车体验如何？</div>
+        <div class="stars-row" id="stars-row">
+          <span class="star active" data-v="1" onclick="setRating(1)">★</span>
+          <span class="star active" data-v="2" onclick="setRating(2)">★</span>
+          <span class="star active" data-v="3" onclick="setRating(3)">★</span>
+          <span class="star active" data-v="4" onclick="setRating(4)">★</span>
+          <span class="star active" data-v="5" onclick="setRating(5)">★</span>
+        </div>
+        <div id="rating-label" style="text-align:center;color:#8c8c8c;font-size:13px;margin-bottom:16px">非常好</div>
+        <textarea id="review-content" placeholder="分享您的租车体验，帮助其他用户做出选择…" rows="4" style="width:100%;border:1px solid #e5e7eb;border-radius:8px;padding:10px;font-size:14px;resize:none;outline:none"></textarea>
+        <button class="btn-main" style="margin-top:16px" onclick="submitReview()">提交评价</button>
+      </div>
+    </div>
+
+    <!-- ===== 实名认证 ===== -->
+    <div id="pg-verification" class="pg">
+      <div id="verify-status-card"></div>
+      <div id="verify-form-wrap" class="card" style="margin-top:12px;display:none">
+        <div class="card-title">提交实名认证</div>
+        <div class="notice-bar" style="margin-bottom:16px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          实名认证后方可租车，信息仅用于身份核验
+        </div>
+        <div class="field"><label>真实姓名 *</label><input id="v-realname" placeholder="请输入真实姓名"></div>
+        <div class="field"><label>身份证号 *</label><input id="v-idcard" placeholder="18位身份证号" maxlength="18"></div>
+        <div class="field"><label>驾驶证档案号 *</label><input id="v-license" placeholder="驾驶证档案号"></div>
+        <button class="btn-main" style="margin-top:8px" onclick="submitVerification()">提交认证</button>
+      </div>
+    </div>
+
+    <!-- ===== 优惠券 ===== -->
+    <div id="pg-coupons" class="pg">
+      <div class="coupon-tabs">
+        <span class="coupon-tab active" data-type="mine" onclick="switchCouponTab(this)">我的优惠券</span>
+        <span class="coupon-tab" data-type="available" onclick="switchCouponTab(this)">领券中心</span>
+      </div>
+      <div id="coupon-list"></div>
+    </div>
+
+    <!-- ===== 收藏 ===== -->
+    <div id="pg-favorites" class="pg">
+      <div id="fav-list"></div>
+    </div>
+
+    <!-- ===== 个人中心 ===== -->
+    <div id="pg-mine" class="pg">
+      <div class="mine-header">
+        <div class="mine-avatar">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div>
+          <div class="mine-name" id="mine-name"></div>
+          <div class="mine-phone" id="mine-phone"></div>
+        </div>
+      </div>
+      <div class="mine-verify-card" id="mine-verify-card" onclick="showPage('verification')"></div>
+      <div class="mine-order-shortcuts">
+        <div class="shortcut" onclick="showOrdersWithStatus('0')">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>待支付</span>
+        </div>
+        <div class="shortcut" onclick="showOrdersWithStatus('1')">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>待取车</span>
+        </div>
+        <div class="shortcut" onclick="showOrdersWithStatus('2')">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          <span>租赁中</span>
+        </div>
+        <div class="shortcut" onclick="showOrdersWithStatus('3')">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>待评价</span>
+        </div>
+      </div>
+      <div class="mine-menu">
+        <div class="menu-item" onclick="showPage('favorites')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>我的收藏</span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+        <div class="menu-item" onclick="showPage('coupons')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          <span>优惠券</span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+        <div class="menu-item" onclick="showPage('verification')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span>实名认证</span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+        <div class="menu-item" onclick="showPage('profile')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>修改资料</span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+        <div class="menu-item" style="color:#ef4444" onclick="doLogout()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>退出登录</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 修改资料 ===== -->
+    <div id="pg-profile" class="pg">
+      <div class="card" style="margin-top:16px">
+        <div class="card-title">修改昵称</div>
+        <div class="field"><label>昵称</label><input id="profile-nickname" placeholder="请输入昵称"></div>
+        <button class="btn-main" style="margin-top:8px" onclick="saveProfile()">保存</button>
+      </div>
+      <div class="card">
+        <div class="card-title">修改密码</div>
+        <div class="field"><label>原密码</label><input id="profile-old-pwd" type="password" placeholder="请输入原密码"></div>
+        <div class="field"><label>新密码</label><input id="profile-new-pwd" type="password" placeholder="请输入新密码（6位以上）"></div>
+        <button class="btn-main btn-outline" style="margin-top:8px" onclick="changePwd()">修改密码</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 底部导航 -->
+  <nav class="bottom-nav">
+    <div class="nav-item active" data-pg="home" onclick="switchNav(this,'home')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>首页</span>
+    </div>
+    <div class="nav-item" data-pg="orders" onclick="switchNav(this,'orders')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <span>订单</span>
+    </div>
+    <div class="nav-item" data-pg="mine" onclick="switchNav(this,'mine')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>我的</span>
+    </div>
+  </nav>
+</div>
+
+<!-- Toast -->
+<div id="c-toast" class="c-toast"></div>
+
+<script src="./c-user.js"></script>
+</body>
+</html>
